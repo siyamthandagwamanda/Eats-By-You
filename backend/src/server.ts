@@ -7,10 +7,12 @@ import { runMigrations } from './services/tableService';
 import { notFound, errorHandler } from './middleware/errorHandler';
 import menuRouter from './routes/menuRoutes';
 import { seedDatabase } from './services/seedService';
+import accountRouter from './routes/accountRoutes';
+
 
 const app = express();
 
-// Render forwards requests through its own server, so trust it to pass on the visitor's real address
+
 app.set('trust proxy', 1);
 
 
@@ -20,6 +22,7 @@ app.use(express.json({ limit: '50kb' }));
 app.use('/api', statusRouter);
 app.use('/api/auth', authRouter);
 app.use('/api', menuRouter);
+app.use('/api', accountRouter);
 
 app.use(notFound);
 app.use(errorHandler);
