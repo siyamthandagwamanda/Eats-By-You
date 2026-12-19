@@ -8,6 +8,7 @@ import { notFound, errorHandler } from './middleware/errorHandler';
 import menuRouter from './routes/menuRoutes';
 import { seedDatabase } from './services/seedService';
 import accountRouter from './routes/accountRoutes';
+import orderRouter from './routes/orderRoutes';
 
 
 const app = express();
@@ -23,6 +24,7 @@ app.use('/api', statusRouter);
 app.use('/api/auth', authRouter);
 app.use('/api', menuRouter);
 app.use('/api', accountRouter);
+app.use('/api/orders', orderRouter);
 
 app.use(notFound);
 app.use(errorHandler);
