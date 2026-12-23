@@ -28,4 +28,7 @@ export const type = {
   body: { fontSize: 16, fontWeight: '400' as const },
   label: { fontSize: 14, fontWeight: '600' as const },
   caption: { fontSize: 12, fontWeight: '400' as const },
+  tabBarIcon: { fontSize: 12, fontWeight: '400' as const },
+
+  
 };
