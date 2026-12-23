@@ -5,7 +5,7 @@ import PagerView from 'react-native-pager-view';
 import HomeHeader from '../../components/menu/HomeHeader';
 import SectionTabs from '../../components/menu/SectionTabs';
 import MenuPage from '../../components/menu/MenuPage';
-import { fetchMenu } from '../../slices/menuSlices';
+import { fetchMenu } from '../../slices/menuSlice';
 import { useAppDispatch, useAppSelector } from '../../hooks/storeHooks';
 import { colors, layout, space, type } from '../../theme/tokens';
 import type { MenuCard } from '../../types/api';
