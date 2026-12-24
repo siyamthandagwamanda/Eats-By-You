@@ -9,6 +9,7 @@ import { fetchMenu } from '../../slices/menuSlice';
 import { useAppDispatch, useAppSelector } from '../../hooks/storeHooks';
 import { colors, layout, space, type } from '../../theme/tokens';
 import type { MenuCard } from '../../types/api';
+import { router } from 'expo-router';
 
 type Page = {
   item: MenuCard;
@@ -78,8 +79,9 @@ export default function HomeScreen() {
 
 
   function openMeal(item: MenuCard) {
-    Alert.alert(item.name, 'The meal screen comes in the next step.');
+    router.push({ pathname: '/meal/[id]', params: { id: String(item.id) } });
   }
+
   function openAddress() {
     Alert.alert('Delivery address', user ? 'You choose your address at checkout.' : 'Sign-in comes in a later step.');
   }
