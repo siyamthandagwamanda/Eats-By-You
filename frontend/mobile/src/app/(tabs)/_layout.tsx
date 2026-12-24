@@ -1,6 +1,8 @@
 import type { ColorValue } from 'react-native';
 import { Tabs } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useAppSelector } from '../../hooks/storeHooks';
+import { cartCount } from '../../slices/cartSlice';
 import { colors } from '../../theme/tokens';
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -12,6 +14,8 @@ function tabIcon(name: IconName) {
 }
 
 export default function TabLayout() {
+  const count = useAppSelector((state) => cartCount(state.cart.lines));
+
   return (
     <Tabs
       screenOptions={{
@@ -23,7 +27,16 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Menu', tabBarIcon: tabIcon('restaurant-outline') }} />
-      <Tabs.Screen name="cart" options={{ title: 'Cart', tabBarIcon: tabIcon('bag-outline') }} />
+      <Tabs.Screen
+        name="cart"
+        options={{
+          title: 'Cart',
+          tabBarIcon: tabIcon('bag-outline'),
+          tabBarBadge: count > 0 ? (count > 99 ? '99+' : count) : undefined,
+          tabBarBadgeStyle: { backgroundColor: colors.primary, color: colors.onPrimary, fontSize: 11 },
+          tabBarAccessibilityLabel: count > 0 ? `Cart, ${count} items` : 'Cart, empty',
+        }}
+      />
       <Tabs.Screen name="profile" options={{ title: 'Profile', tabBarIcon: tabIcon('person-outline') }} />
     </Tabs>
   );
